@@ -3,6 +3,7 @@ import numpy as np
 import copy
 import pickle
 import os
+from game import play_brick_breaker
 
 def show_menu():
     print("===== MENÚ =====")
@@ -205,14 +206,16 @@ def show_video(camera_index, width=1280, height=720):
                 frames.append(frame)
 
                 if len(frames) == 4:
-                    blocked = check_password(frames)
-                    if blocked:
-                        print("Sistema desbloqueado")
+                    blocked = not check_password(frames)
+                    if not blocked:
+                        print("Sistema desbloqueado - Iniciando Brick Breaker...")
+                        blocked = play_brick_breaker(cap, window_name)
+                        frames = []  # Resetear frames para poder volver a jugar
                     else:
                         print("Contraseña incorrecta")
+                        frames = []  # Resetear frames para intentar de nuevo
 
-            if not blocked:
-                pass
+            # No hacer nada si está bloqueado (el juego se ejecuta dentro de play_brick_breaker)
                 
     except KeyboardInterrupt:
         pass

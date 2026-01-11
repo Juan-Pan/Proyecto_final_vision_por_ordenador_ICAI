@@ -1,1 +1,0 @@
-print("Proyecto de computer vision pronto...")
